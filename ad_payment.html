@@ -1,0 +1,24 @@
+{% include 'header.html' %} 
+
+<div class="form-container payment-page">
+    <h2>ማስታወቂያ ክፍያ</h2>
+    <p>የእርስዎ ማስታወቂያ (#{{ ad_id }}) ወደ ገበያው እንዲለጠፍ የክፍያውን ሂደት ይጨርሱ።</p>
+    
+    <div class="payment-box">
+        <h3>ክፍያ ዝርዝር</h3>
+        <p>የማስታወቂያ ክፍያ መጠን:</p>
+        <p class="amount-display"><strong>{{ fee_amount }} USDT</strong></p>
+        <p>ክፍያውን ለመፈጸም ከዚህ በታች ያለውን ቁልፍ ይጫኑ።</p>
+
+        <a href="{{ payment_link }}" class="btn primary" target="_blank">
+            ክፍያውን በቴሌግራም @Wallet ይፈጽሙ
+        </a>
+        
+        <p class="warning-message">
+            ⚠️ ክፍያውን ከፈጸሙ በኋላ ማረጋገጫው በራስ-ሰር ይከናወናል። ይህ ገጽ ክፍያዎን እስኪያረጋግጥ ድረስ ይጠብቁ።
+        </p>
+        
+        </div>
+</div>
+
+{% include 'footer.html' %}

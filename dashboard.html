@@ -1,0 +1,56 @@
+{% include 'header.html' %} 
+
+<div class="container dashboard">
+    <h2>እንኳን ደህና መጡ፣ {{ session['username'] }}!</h2>
+    <a href="{{ url_for('post_ad') }}" class="btn primary add-ad-btn">+ አዲስ ማስታወቂያ ለጥፍ</a>
+
+    {% if ads %}
+        <h3>የእርስዎ ማስታወቂያዎች</h3>
+        <table class="ad-table">
+            <thead>
+                <tr>
+                    <th>ዓይነት</th>
+                    <th>ዋጋ (1 USDT)</th>
+                    <th>ብዛት (USDT)</th>
+                    <th>ሁኔታ</th>
+                    <th>የተለጠፈበት ቀን</th>
+                    <th>እርምጃዎች</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for ad in ads %}
+                    <tr>
+                        <td data-label="ዓይነት" class="ad-type-{{ ad.ad_type|lower }}">{{ ad.ad_type }}</td>
+                        <td data-label="ዋጋ">{{ "{:,.2f} ብር".format(ad.price_birr) }}</td>
+                        <td data-label="ብዛት">{{ "{:,.2f}".format(ad.usdt_amount) }}</td>
+                        <td data-label="ሁኔታ">
+                            {% if ad.status == 'ACTIVE' %}
+                                <span class="status-active">🟢 ንቁ</span>
+                            {% elif ad.status == 'PENDING' and ad.fee_paid == 0 %}
+                                <span class="status-pending">🟡 ክፍያ በመጠባበቅ ላይ</span>
+                            {% elif ad.status == 'CLOSED' %}
+                                <span class="status-closed">⚪️ ተዘግቷል</span>
+                            {% elif ad.status == 'EXPIRED' %}
+                                <span class="status-expired">⚫️ ጊዜው አልፏል</span>
+                            {% endif %}
+                        </td>
+                        <td data-label="የተለጠፈበት ቀን">{{ ad.date_posted[:10] }}</td>
+                        <td data-label="እርምጃዎች" class="ad-actions">
+                            {% if ad.status == 'PENDING' and ad.fee_paid == 0 %}
+                                <a href="{{ url_for('ad_payment', ad_id=ad.id) }}" class="btn-sm btn-renew">ክፍያ አጠናቅቅ</a>
+                            {% elif ad.status == 'ACTIVE' %}
+                                <a href="{{ url_for('close_ad', ad_id=ad.id) }}" class="btn-sm btn-close" onclick="return confirm('ማስታወቂያውን መዝጋት ይፈልጋሉ?');">ዝጋ</a>
+                                {% elif ad.status == 'EXPIRED' or ad.status == 'CLOSED' %}
+                                <a href="{{ url_for('renew_ad', ad_id=ad.id) }}" class="btn-sm btn-renew">አድስ</a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>እስካሁን ምንም ማስታወቂያ አልለጠፉም። ጀምር!</p>
+    {% endif %}
+</div>
+
+{% include 'footer.html' %}

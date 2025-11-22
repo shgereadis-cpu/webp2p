@@ -1,0 +1,48 @@
+{% include 'header.html' %} 
+
+<div class="container marketplace">
+    <div class="market-header">
+        <h1>{{ page_title }}</h1>
+        <div class="toggle-switch">
+            <a href="{{ url_for('marketplace', type='SELL') }}" class="btn {% if selected_type == 'SELL' %}active{% endif %}">USDT መግዛት</a>
+            <a href="{{ url_for('marketplace', type='BUY') }}" class="btn {% if selected_type == 'BUY' %}active{% endif %}">USDT መሸጥ</a>
+        </div>
+    </div>
+    
+    <p class="disclaimer">
+        ⚠️ **ማስጠንቀቂያ!** ይህ ድረ-ገጽ የሚያገናኝ ብቻ ነው። ግብይት ከመፈጸምዎ በፊት የሌላኛውን ወገን አስተማማኝነት ያረጋግጡ።
+    </p>
+
+    {% if not ads %}
+        <p class="no-ads">በአሁኑ ሰዓት ንቁ ማስታወቂያዎች የሉም። እርስዎ መጀመሪያ ማስታወቂያ ይለጥፉ!</p>
+    {% else %}
+        <table class="ad-table">
+            <thead>
+                <tr>
+                    <th>የነጋዴ ስም</th>
+                    <th>የግብይት አይነት</th>
+                    <th>ዋጋ (1 USDT)</th>
+                    <th>ብዛት (USDT)</th>
+                    <th>የክፍያ ዘዴዎች</th>
+                    <th>እርምጃ</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for ad in ads %}
+                    <tr>
+                        <td data-label="የነጋዴ ስም">{{ ad[5] }}</td>
+                        <td data-label="ዓይነት" class="ad-type-{{ ad[0]|lower }}">{{ ad[0] }}</td>
+                        <td data-label="ዋጋ" class="price">{{ "{:,.2f} ብር".format(ad[2]) }}</td>
+                        <td data-label="ብዛት">{{ "{:,.2f}".format(ad[1]) }}</td>
+                        <td data-label="ክፍያ ዘዴዎች">{{ ad[3] }}</td>
+                        <td data-label="እርምጃ">
+                            <a href="{{ url_for('ad_detail', ad_id=ad[4]) }}" class="btn-sm contact-btn">እዩ/Contact</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+</div>
+
+{% include 'footer.html' %}

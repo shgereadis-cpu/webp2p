@@ -1,0 +1,43 @@
+{% include 'header.html' %} 
+
+<div class="container ad-detail-page">
+    <h2>የማስታወቂያ ዝርዝር</h2>
+    <div class="detail-card">
+        <h3 class="ad-type-{{ ad.ad_type|lower }}">
+            {% if ad.ad_type == 'SELL' %}
+                USDTን በብር ለመሸጥ የቀረበ ማስታወቂያ
+            {% else %}
+                USDTን በብር ለመግዛት የቀረበ ማስታወቂያ
+            {% endif %}
+        </h3>
+        
+        <p class="price-display">ዋጋ: <span>{{ "{:,.2f} ብር".format(ad.price_birr) }} / 1 USDT</span></p>
+
+        <div class="info-group">
+            <p><strong>የUSDT ብዛት:</strong> {{ "{:,.2f}".format(ad.usdt_amount) }}</p>
+            <p><strong>ጠቅላላ የብር መጠን:</strong> {{ "{:,.2f} ብር".format(ad.usdt_amount * ad.price_birr) }}</p>
+            <p><strong>የክፍያ ዘዴዎች:</strong> {{ ad.payment_methods|join(', ') }}</p>
+        </div>
+
+        <div class="contact-box">
+            <h3>🤝 ነጋዴውን ያግኙ</h3>
+            <p><strong>የነጋዴ ስም:</strong> {{ ad.username }}</p>
+            <p class="telegram-link">
+                <strong>ቴሌግራም:</strong> <a href="https://t.me/{{ ad.telegram_username|replace('@', '') }}" target="_blank">@{{ ad.telegram_username|replace('@', '') }}</a>
+            </p>
+            
+            {% if ad.contact_note %}
+                <p><strong>ማስታወሻ:</strong> <em>{{ ad.contact_note }}</em></p>
+            {% endif %}
+        </div>
+        
+        <div class="security-warning">
+            <h4>⚠️ አስቸኳይ ማስጠንቀቂያ!</h4>
+            <p>
+                ይህ ድረ-ገጽ በግብይቱ ውስጥ **አይገባም**። ገንዘብ ከመላክዎ በፊት ሁልጊዜ የሌላኛውን ወገን ስም እና የመክፈያ ዝርዝር በትክክል ያረጋግጡ። ለማጭበርበር ድርጊት ጥንቃቄ ያድርጉ።
+            </p>
+        </div>
+    </div>
+</div>
+
+{% include 'footer.html' %}

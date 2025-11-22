@@ -1,0 +1,66 @@
+{% include 'header.html' %} 
+
+<div class="container admin-dashboard">
+    <h2>🔑 የአስተዳዳሪ ፓነል</h2>
+
+    {% if success_message %}
+        <p class="success-message">{{ success_message }}</p>
+    {% endif %}
+    {% if error_message %}
+        <p class="error-message">{{ error_message }}</p>
+    {% endif %}
+
+    <div class="stats-cards">
+        <div class="card">
+            <h4>ጠቅላላ ተጠቃሚዎች</h4>
+            <p>{{ total_users }}</p>
+        </div>
+        <div class="card">
+            <h4>ንቁ ማስታወቂያዎች</h4>
+            <p>{{ active_ads }}</p>
+        </div>
+        <div class="card danger">
+            <h4>ክፍያ የሚጠብቁ ማስታወቂያዎች</h4>
+            <p>{{ pending_fee_ads }}</p>
+        </div>
+    </div>
+    
+    <div class="pending-ads-section">
+        <h3>ክፍያ በመጠባበቅ ላይ ያሉ ማስታወቂያዎች (ችግር ያለባቸው)</h3>
+        
+        {% if pending_ads %}
+            <p class="info-message">እነዚህ ማስታወቂያዎች ክፍያቸውን አውቶማቲካሊ ማረጋገጥ ያልቻሉ ናቸው። እባክዎ በ@Wallet ላይ invoice_id በመጠቀም በእጅ ያረጋግጡ።</p>
+            <table class="ad-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>የለጠፈው</th>
+                        <th>ዓይነት</th>
+                        <th>USDT / ብር</th>
+                        <th>Invoice ID</th>
+                        <th>እርምጃዎች</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for ad in pending_ads %}
+                        <tr>
+                            <td data-label="ID">{{ ad[0] }}</td>
+                            <td data-label="የለጠፈው">{{ ad[1] }}</td>
+                            <td data-label="ዓይነት" class="ad-type-{{ ad[2]|lower }}">{{ ad[2] }}</td>
+                            <td data-label="ዋጋ">{{ "{:,.2f}".format(ad[3]) }} / {{ "{:,.2f}".format(ad[4]) }}</td>
+                            <td data-label="Invoice ID"><code>{{ ad[5] }}</code></td>
+                            <td data-label="እርምጃዎች" class="admin-actions">
+                                <a href="{{ url_for('admin_activate_ad', ad_id=ad[0]) }}" class="btn-sm btn-active" onclick="return confirm('ይህንን ማስታወቂያ በእጅ ACTIVE ማድረግ ይፈልጋሉ? ክፍያ መረጋገጡን ያረጋግጡ።');">✅ ACTIVE አድርግ</a>
+                                <a href="{{ url_for('admin_delete_ad', ad_id=ad[0]) }}" class="btn-sm btn-delete" onclick="return confirm('ይህንን ማስታወቂያ መሰረዝ ይፈልጋሉ?');">❌ ሰርዝ</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p class="success-message">ሁሉም የክፍያ ጥያቄዎች በራስ-ሰር ተረጋግጠዋል። ምንም የሚጠብቅ የለም።</p>
+        {% endif %}
+    </div>
+</div>
+
+{% include 'footer.html' %}

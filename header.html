@@ -1,0 +1,14 @@
+<header>
+    <div class="logo">USDT LINK</div>
+    <nav>
+        <a href="{{ url_for('index') }}">ቤት</a>
+        <a href="{{ url_for('marketplace', type='SELL') }}">ገበያ</a>
+        {% if 'user_id' in session %}
+            <a href="{{ url_for('dashboard') }}">ዳሽቦርድ</a>
+            <a href="{{ url_for('logout') }}">ውጣ</a>
+        {% else %}
+            <a href="{{ url_for('login') }}">ግባ</a>
+            <a href="{{ url_for('signup') }}" class="btn-nav">ተመዝገብ</a>
+        {% endif %}
+    </nav>
+</header>

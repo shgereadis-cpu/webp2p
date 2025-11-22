@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <title>ምዝገባ - USDT LINK</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    {% include 'header.html' %}
+    <div class="form-container">
+        <h2>ምዝገባ</h2>
+        {% if error %}
+            <p class="error-message">{{ error }}</p>
+        {% endif %}
+        <form method="POST">
+            <input type="text" name="username" placeholder="የተጠቃሚ ስም (ቢያንስ 4)" required>
+            <input type="text" name="telegram_username" placeholder="የቴሌግራም ዩዘርኔም (ለምሳሌ: @user)" required>
+            <input type="email" name="email" placeholder="ኢሜይል አድራሻ (አማራጭ)">
+            <input type="password" name="password" placeholder="የይለፍ ቃል (ቢያንስ 6)" required>
+            <input type="password" name="password_confirm" placeholder="የይለፍ ቃል ድገም" required>
+            <button type="submit" class="btn primary">ይመዝገቡ</button>
+        </form>
+        <p>አስቀድመው አካውንት አለዎት? <a href="{{ url_for('login') }}">ይግቡ</a></p>
+    </div>
+    {% include 'footer.html' %}
+</body>
+</html>

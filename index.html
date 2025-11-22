@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <title>USDT LINK - P2P ማስታወቂያ ሰሌዳ</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    {% include 'header.html' %} 
+    <div class="hero">
+        <h1>USDTን በአስተማማኝ ሁኔታ ይግዙ እና ይሽጡ። ያለ አማላጅ!</h1>
+        <p>በመላው ኢትዮጵያ ካሉ ገዢዎች እና ሻጮች ጋር በቴሌግራም በቀጥታ ይገናኙ።</p>
+        <div class="hero-actions">
+            <a href="{{ url_for('marketplace', type='SELL') }}" class="btn primary">USDT መግዛት</a>
+            <a href="{{ url_for('marketplace', type='BUY') }}" class="btn secondary">USDT መሸጥ</a>
+            <a href="{{ url_for('post_ad') }}" class="btn dark">ማስታወቂያ ለጥፍ</a>
+        </div>
+    </div>
+    
+    {% include 'footer.html' %}
+</body>
+</html>
